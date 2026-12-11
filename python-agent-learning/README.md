@@ -13,7 +13,11 @@
 9. 手写最小 Agent Loop：`09_requirement_agent_loop.py`
 10. 工具化需求 Agent：`10_requirement_tool_agent.py`
 
-前 15 天的配套小 Demo 位于 `demos/`：
+按 [每日学习目标](docs/roadmaps/agent_development_daily_goals.md) 学习；每项实操的配套材料在 [Day 1–15 课程](docs/roadmaps/agent_development_daily_course_and_code.md)和 [Day 16–56 课程](docs/roadmaps/agent_development_daily_course_day16_56.md)。
+
+想先学知识原理，可读 [Agent 原理讲义：Day 16–56](docs/concepts/agent_theory_day16_56.md)。讲义可以单独读，学到需要动手时再找同一天的 Demo。
+
+Day 1–15 的配套小 Demo 位于 `demos/`：
 
 - `day01_task_boundary_demo.py`：判断 Chatbot、Workflow、Agent 边界。
 - `day04_schema_design_demo.py`：设计结构化需求字段。
@@ -25,6 +29,23 @@
 - `day12_cross_field_validation_demo.py`：执行跨字段业务校验。
 - `day13_layered_validation_demo.py`：练习分层校验。
 - `day15_tool_dispatch_demo.py`：演示 Tool Calling 请求和程序执行的边界。
+
+Day 16–56 每天都有一个独立的可运行 Demo。完整的文件链接、运行命令和观察点见 [Day 16–56 课表](docs/roadmaps/agent_development_daily_course_day16_56.md)。下面是各阶段的第一个入口：
+
+- [Day 16 工具职责](demos/day16_tool_responsibilities_demo.py)：同一条需求交给三个工具，观察不同输出。
+- [Day 22 Loop](demos/day22_agent_loop_demo.py)：停止、保留部分结果、重试和兜底。
+- [Day 29 Context](demos/day29_context_engineering_demo.py)：组装五层上下文，对比有无样例。
+- [Day 36 Trace](demos/day36_jsonl_trace_demo.py)：把工具调用、耗时和错误写入 JSONL。
+- [Day 43 需求 Eval](demos/day43_requirement_eval_demo.py)：用 20 条固定样例评估五步需求分析。
+- [Day 50 项目入口](demos/day50_project_entry_demo.py)：传入自己的页面需求，拿到结构化结果。
+
+例如从 Day 16 开始，在项目根目录运行：
+
+```bash
+.venv/bin/python -m demos.day16_tool_responsibilities_demo
+```
+
+如需快速展示这些练习，可直接使用 [Day 53 项目演示命令](docs/roadmaps/agent_development_daily_course_day16_56.md#project-demo)。
 
 ## 当前环境
 
@@ -72,10 +93,22 @@ OpenSSL 3.2.1
 
 ```bash
 cd python-agent-learning
+```
+
+第一次使用时，在 Python 3.11 环境下创建虚拟环境并安装依赖：
+
+```bash
+python -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+已有 `.venv` 时可直接激活：
+
+```bash
 source .venv/bin/activate
 ```
 
-配置模型 Key：
+运行模型相关练习时才需要配置模型 Key。没有 `.env` 时，先复制模板：
 
 ```bash
 cp .env.example .env

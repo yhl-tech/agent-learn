@@ -5,7 +5,7 @@
 > - `agent_development_interview_enhanced_8_week_plan.md`
 > - `agent_development_learning_plan.md`
 >
-> 当前版本先覆盖前 15 天：第 1 周 7 天、第 2 周 7 天、第 3 周第 1 天。
+> 本文覆盖 Day 1–15。第 3 周第 2 天起，见 [Day 16–56 课程与 Demo](agent_development_daily_course_day16_56.md)；也可以从 [每日学习目标](agent_development_daily_goals.md) 按周进入。
 >
 > 目标不是每天读完很多资料，而是每天完成一个“概念理解 -> 代码练习 -> 面试表达 -> 验收”的小闭环。
 
@@ -82,6 +82,8 @@ python-agent-learning/docs/notes/learning_notes/daily/
 ```text
 YYYY-MM-DD-dayN-主题.md
 ```
+
+<a name="week-1"></a>
 
 ## 第 1 周：LLM 调用与结构化输出基础
 
@@ -490,6 +492,83 @@ class RequirementAnalysis(BaseModel):
 - 哪种方案更容易做字段级 Eval？
 - 哪种方案更容易发现模型漏掉权限和分页状态？
 
+参考答案：
+
+**方案一：一个大字符串**
+
+```text
+这是一个审批列表页，需要支持关键词搜索、审批状态筛选、分页、批量通过和查看审批详情。管理员可以批量通过审批记录，普通用户只能查看自己有权限访问的记录。
+```
+
+这种写法保留了完整语义，但搜索字段、筛选值、分页参数、角色权限和按钮可见性都混在自然语言中。前端仍然需要再次解析文本，才能知道应该渲染哪些控件以及不同角色可以执行什么操作。
+
+**方案二：多个明确字段**
+
+```json
+{
+  "page_goal": "查看和处理审批记录",
+  "search": {
+    "enabled": true,
+    "placeholder": "搜索审批标题或申请人"
+  },
+  "status_filter": {
+    "enabled": true,
+    "options": ["pending", "approved", "rejected"]
+  },
+  "pagination": {
+    "enabled": true,
+    "page": 1,
+    "page_size": 20,
+    "total": "由接口返回"
+  },
+  "actions": {
+    "batch_approve": {
+      "enabled_for": ["admin"],
+      "requires_selection": true,
+      "requires_confirmation": true
+    },
+    "view_detail": {
+      "enabled_for": ["admin", "普通用户"],
+      "visibility_rule": "普通用户只能查看自己有权限的记录"
+    }
+  },
+  "roles": {
+    "admin": {
+      "can_view": "全部有权限的记录",
+      "can_batch_approve": true
+    },
+    "普通用户": {
+      "can_view": "自己有权限的记录",
+      "can_batch_approve": false
+    }
+  },
+  "state_requirements": [
+    "keyword",
+    "status",
+    "current_page",
+    "page_size",
+    "selected_record_ids",
+    "loading",
+    "error"
+  ],
+  "test_points": [
+    "搜索条件变化后从第 1 页重新查询",
+    "状态筛选变化后从第 1 页重新查询",
+    "普通用户看不到无权记录",
+    "普通用户看不到批量通过按钮",
+    "管理员未选择记录时不能批量通过",
+    "批量通过成功后刷新列表并清空选择状态",
+    "分页切换会请求对应页码和每页条数"
+  ]
+}
+```
+
+两种方案的差异：
+
+1. **前端代码消费**：多个明确字段更容易消费。前端可以直接根据 `search.enabled`、`pagination` 和 `roles` 渲染控件，不需要从自然语言中猜测字段含义。
+2. **字段级 Eval**：多个明确字段更容易做 Eval。可以分别检查 `status_filter.options` 是否存在、`pagination.page_size` 是否正确、普通用户的 `can_batch_approve` 是否为 `false`，而不是只能整体判断字符串是否“看起来完整”。
+3. **发现权限和分页遗漏**：多个明确字段更容易发现遗漏。权限有独立的 `roles` 字段，分页有独立的 `pagination` 和 `state_requirements` 字段；如果模型漏写，校验器可以直接发现字段缺失。大字符串即使提到了“支持分页”，也可能没有说明页码状态、页大小、筛选后是否重置页码等行为。
+
 #### 当日验收
 
 - 每个字段都能用一句话解释职责。
@@ -777,6 +856,8 @@ print(summary)
 - 能指出当前项目仍然是“结构化 LLM + 固定流程”，还没有完整 Agent Loop。
 - 形成一篇第 1 周复盘笔记。
 
+<a name="week-2"></a>
+
 ## 第 2 周：结构化需求分析深入练习
 
 第 2 周的面试目标：
@@ -1027,6 +1108,8 @@ def missing_terms(text: str, expected_terms: List[str]) -> List[str]:
     这是一个简单的词语检查器，不等于完整语义评测。
     它的价值是先把人工检查标准写出来，后续再替换成更强的 grader。
     """
+    # 遍历期望词表，仅保留 text 中未出现的词，即输出缺失的重点。
+    # 阅读顺序：从 for 开始读，再看 if，最后回头看最左边的表达式。
     return [term for term in expected_terms if term not in text]
 
 
@@ -1370,6 +1453,8 @@ print(
 
 ## 第 3 周：Tool Calling 第 1 天
 
+<a name="day-15"></a>
+
 ### Day 15：理解 Tool Calling 的完整边界
 
 #### 当日课程
@@ -1563,6 +1648,14 @@ print(
 4. Tool Calling 的完整链路是什么？
 5. 为什么工具必须有权限边界和错误码？
 
+参考答案：
+
+1. Prompt 只负责表达意图，但模型输出有概率性，无法稳定保证结构、业务规则和安全边界。类型与结构要靠 Pydantic schema，字段和跨字段关系要靠业务校验，工具能调什么要靠注册表和权限控制，输出质量要靠固定样例 Eval；这些确定性职责必须由程序代码承担，不能指望 Prompt 自觉遵守。
+2. 结构合法只说明字段类型对，不代表内容能用，例如 day05 中字段齐全但测试点是空字符串。这类语义错误 Pydantic 管不到，需要用业务校验函数和跨字段规则拦截（day12），再用 Eval 样例里的 `required_terms`、`forbidden_terms` 持续发现；处理方式是收集问题后让模型修正、追问或重试，而不是把脏数据传给下游。
+3. `BaseModel` 是定义 schema 的基类，声明字段类型和约束后自动获得校验能力；`model_validate` 是入方向，把外部字典校验并转换成模型实例，失败时抛出 `ValidationError`；`model_dump_json` 是出方向，把模型实例序列化成 JSON 字符串，用于接口返回、日志或下游消费（`model_dump` 则导出 Python 字典）。
+4. 程序先通过 `bind_tools` 把工具和参数 schema 暴露给模型；模型返回 `tool_calls`，这只是“调哪个工具、传什么参数”的请求，不会执行代码；程序再到工具注册表里校验工具名和参数，校验通过后才 `invoke` 真正执行 Python 函数；最后把结构化结果（含错误码）回传给模型或下游流程。
+5. 模型可能选错工具、传错参数，工具本身也可能超时、失败或产生副作用。权限边界用白名单和最小权限限制可操作范围，防止模型借工具越权（如 day15 的 `PATH_NOT_ALLOWED`）；结构化错误码（如 `UNKNOWN_TOOL`、`INVALID_ARGS`）让程序能区分失败类型，决定重试、降级、追问还是终止，同时方便日志、监控和测试。
+
 ### 代码运行检查
 
 ```bash
@@ -1585,3 +1678,5 @@ cd /Users/bytedance/Desktop/code/agent/python-agent-learning
 ```
 
 模型调用部分可以暂缓，但 schema、工具、校验、测试和面试口述仍然可以继续。
+
+完成本节后，接着做 [Day 16：设计工具边界](agent_development_daily_course_day16_56.md#week-3)。

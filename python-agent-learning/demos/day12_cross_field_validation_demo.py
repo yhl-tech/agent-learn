@@ -19,12 +19,17 @@ class ValidatedAnalysis(BaseModel):
     state_requirements: List[str] = Field(min_length=1)
     risk_points: List[str] = Field(min_length=1)
 
+    # 同一个校验器同时绑定三个列表字段，复用一份空白项校验，避免每个字段重复定义。
     @field_validator("core_components", "state_requirements", "risk_points")
-    @classmethod
+    @classmethod  # Pydantic v2 规定字段校验器必须是类方法，cls 即当前模型类。
     def items_must_not_be_blank(cls, items: List[str]) -> List[str]:
         """执行所有列表字段共用的基础校验。"""
+        # strip 去掉首尾空白后为空，说明该项是空字符串或纯空格；
+        # any 配合生成器表达式，只要任意一项命中就判定整个字段非法。
         if any(not item.strip() for item in items):
+            # ValueError 会被 Pydantic 捕获并汇总成 ValidationError，交给调用方处理。
             raise ValueError("列表项不能是空字符串")
+        # 校验器必须返回字段值（可在此顺带做数据规范化）；这里无需改写，原样返回。
         return items
 
 

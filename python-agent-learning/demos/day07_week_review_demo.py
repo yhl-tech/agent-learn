@@ -44,7 +44,11 @@ def build_review_report(reviews: List[CaseReview]) -> str:
 
     lines.append("")
     lines.append("## 高频缺口")
+    # 字典非空说明至少有一个缺口；为空时给出“无缺口”的兜底提示。
     if missing_count:
+        # items() 把字典拆成一个个 (关键词, 缺失次数) 元组，再统一排序。
+        # 排序规则分两级：先按缺失次数从多到少（次数取负实现降序），
+        # 次数相同时再按关键词文字排序，保证每次输出顺序稳定。
         for term, count in sorted(
             missing_count.items(),
             key=lambda item: (-item[1], item[0]),

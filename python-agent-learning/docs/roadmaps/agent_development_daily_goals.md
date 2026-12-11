@@ -1,8 +1,12 @@
 # Agent 开发线每日学习目标
 
-> 配套主计划：`agent_development_learning_plan.md`
+> 配套主计划：[Agent 开发线学习计划](agent_development_learning_plan.md)
 >
-> 使用方式：每天只完成当天目标，不提前横向扩展框架；每日笔记继续写到 `docs/notes/learning_notes/daily/`。
+> 知识原理：[Agent 原理讲义 · Day 16–56](../concepts/agent_theory_day16_56.md)。从模型、工具和反馈出发，可以先读讲义再做练习。
+>
+> 配套课程与 Demo：[Day 1–15](agent_development_daily_course_and_code.md) · [Day 16–56](agent_development_daily_course_day16_56.md)。
+>
+> 使用方式：先在下方找到本周目标，再点进配套课程，按当天命令运行 Demo。这里每周从 Day 1 重新计数，课程和 `demos/` 文件使用全程 Day 编号（例如第 3 周 Day 2 = 全程 Day 16）。Day 16–56 每天都有单独的 Demo。每日笔记继续写到 `docs/notes/learning_notes/daily/`。
 
 ## 是否需要新建文件夹
 
@@ -12,6 +16,7 @@
 
 - `docs/roadmaps/`：放学习路线和每日目标。
 - `docs/notes/learning_notes/daily/`：放每日学习笔记。
+- `demos/`：放课程配套的小实验，同一脚本可以支持多天练习。
 - `docs/checklists/`：后续可放验收清单。
 - `docs/concepts/`：后续可放概念卡片。
 - `tests/`：放确定性逻辑测试和 eval 回归测试。
@@ -21,6 +26,8 @@
 ## 第 1 周：建立 Agent 坐标系
 
 目标：先分清 Chatbot、Workflow、Agent 的边界，跑通最小模型调用和结构化输出。
+
+配套：[Day 1–7 课程与 Demo](agent_development_daily_course_and_code.md#week-1)。
 
 | 天数 | 学习目标 | 实操任务 | 验收标准 |
 | --- | --- | --- | --- |
@@ -36,6 +43,8 @@
 
 目标：把页面需求稳定转成前端可执行结构，而不是只让模型自由回答。
 
+配套：[Day 8–14 课程与 Demo](agent_development_daily_course_and_code.md#week-2)。
+
 | 天数 | 学习目标 | 实操任务 | 验收标准 |
 | --- | --- | --- | --- |
 | Day 1 | 明确输出字段职责 | 设计 `page_type`、`core_components`、`state_requirements` 等字段 | 每个字段都有一句职责说明 |
@@ -49,6 +58,8 @@
 ## 第 3 周：最小工具调用 Agent
 
 目标：理解模型只负责提出工具调用请求，Python 代码才是真正执行工具的一方。
+
+配套：[Day 15 课程](agent_development_daily_course_and_code.md#day-15) · [Day 16–21 课程与 Demo](agent_development_daily_course_day16_56.md#week-3) · [Day 16 工具职责 Demo](../../demos/day16_tool_responsibilities_demo.py)。
 
 | 天数 | 学习目标 | 实操任务 | 验收标准 |
 | --- | --- | --- | --- |
@@ -64,6 +75,8 @@
 
 目标：把需求分析从一次调用改成可控的多步执行流程。
 
+配套：[Day 22–28 课程](agent_development_daily_course_day16_56.md#week-4) · [Loop Demo](../../demos/day22_agent_loop_demo.py)。
+
 | 天数 | 学习目标 | 实操任务 | 验收标准 |
 | --- | --- | --- | --- |
 | Day 1 | 画出执行流程 | 将流程拆为页面类型、组件、状态、风险、测试点 5 步 | 每一步都有输入和输出 |
@@ -78,10 +91,12 @@
 
 目标：控制什么信息进入模型，避免靠“堆 prompt”解决问题。
 
+配套：[Day 29–35 课程](agent_development_daily_course_day16_56.md#week-5) · [上下文模板](../concepts/context_template.md) · [Context Demo](../../demos/day29_context_engineering_demo.py)。
+
 | 天数 | 学习目标 | 实操任务 | 验收标准 |
 | --- | --- | --- | --- |
 | Day 1 | 理解上下文分层 | 阅读主计划中的 Context Engineering 部分 | 能区分 system、task、schema、examples、trace |
-| Day 2 | 新建上下文模板 | 创建 `context_template.md` | 模板固定包含 5 层上下文 |
+| Day 2 | 练习上下文分层 | 参照 `context_template.md` 为另一条页面需求填模板 | 模板固定包含 5 层上下文 |
 | Day 3 | 固定输出 schema | 将输出字段写入模板 | 模型输出格式更稳定 |
 | Day 4 | 增加优质样例 | 加 1-2 个页面需求示例 | 能说明样例放多了会污染上下文 |
 | Day 5 | 接入失败摘要 | 将最近一次失败摘要放入 `recent_trace` | 不直接塞完整日志 |
@@ -91,6 +106,8 @@
 ## 第 6 周：Trace、日志与可调试性
 
 目标：让 Agent 的每一步都能复盘，而不是只看最终输出。
+
+配套：[Day 36–42 课程](agent_development_daily_course_day16_56.md#week-6) · [JSONL Trace Demo](../../demos/day36_jsonl_trace_demo.py)。
 
 | 天数 | 学习目标 | 实操任务 | 验收标准 |
 | --- | --- | --- | --- |
@@ -106,6 +123,8 @@
 
 目标：从“感觉变好”转成“可重复验证”。
 
+配套：[Day 43–49 课程](agent_development_daily_course_day16_56.md#week-7) · [需求 Eval Demo](../../demos/day43_requirement_eval_demo.py) · [20 条固定样例](../../data/requirement_eval_cases.json)。
+
 | 天数 | 学习目标 | 实操任务 | 验收标准 |
 | --- | --- | --- | --- |
 | Day 1 | 读懂 eval 脚本 | 阅读并运行 `07_eval_regression.py` | 能解释 EvalCase 的输入和断言 |
@@ -119,6 +138,8 @@
 ## 第 8 周：项目化整理
 
 目标：把练习整理成能运行、能演示、能讲清楚的项目。
+
+配套：[Day 50–56 课程](agent_development_daily_course_day16_56.md#week-8) · [可运行的项目演示顺序](agent_development_daily_course_day16_56.md#project-demo)。
 
 | 天数 | 学习目标 | 实操任务 | 验收标准 |
 | --- | --- | --- | --- |

@@ -13,8 +13,19 @@ from dataclasses import dataclass
 from typing import List
 
 
+# @dataclass 会把下面的类转换成“数据类”。
+# 数据类适合保存一组有明确字段的数据，例如一条需求样例。
+# 它会读取类中声明的字段和类型，并自动生成常用方法：
+# 1. __init__：根据字段创建对象。
+# 2. __repr__：打印对象时显示字段内容，便于调试。
+# 3. __eq__：比较两个对象的字段值是否相同。
+# 因此，这里不需要手动编写 __init__ 方法。
 @dataclass
 class RequirementCase:
+    """描述一条需求检查样例的数据结构。"""
+
+    # 每个字段都要写“字段名: 类型”。
+    # 类型注解既能帮助阅读代码，也能被 dataclass 用来生成初始化方法。
     # name 便于在失败报告里定位是哪条样例。
     name: str
     # requirement 是交给需求分析 Agent 的原始输入。
@@ -25,6 +36,14 @@ class RequirementCase:
     forbidden_terms: List[str]
 
 
+# 下面每一个 RequirementCase(...) 都是在创建一个数据类实例。
+# 传入的参数名必须和上面定义的字段名对应：
+# RequirementCase(
+#     name=...,             # str：样例名称
+#     requirement=...,      # str：原始需求
+#     required_terms=...,   # List[str]：必须出现的关键词列表
+#     forbidden_terms=...,  # List[str]：禁止出现的关键词列表
+# )
 CASES = [
     RequirementCase(
         name="审批列表正常样例",
