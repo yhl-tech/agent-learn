@@ -2,7 +2,7 @@
 
 > 配套主计划：[Agent 开发线学习计划](agent_development_learning_plan.md)
 >
-> 知识原理：[Agent 原理讲义 · Day 16–56](../concepts/agent_theory_day16_56.md)。从模型、工具和反馈出发，可以先读讲义再做练习。
+> 面试理论：[Agent 面试理论讲义（通俗版）· Day 16–56](../concepts/agent_theory_day16_56.md)。先读面试简答、通俗理解和常见追问，再按需读原理展开或做练习。
 >
 > 配套课程与 Demo：[Day 1–15](agent_development_daily_course_and_code.md) · [Day 16–56](agent_development_daily_course_day16_56.md)。
 >

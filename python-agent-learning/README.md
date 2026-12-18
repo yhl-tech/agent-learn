@@ -15,7 +15,7 @@
 
 按 [每日学习目标](docs/roadmaps/agent_development_daily_goals.md) 学习；每项实操的配套材料在 [Day 1–15 课程](docs/roadmaps/agent_development_daily_course_and_code.md)和 [Day 16–56 课程](docs/roadmaps/agent_development_daily_course_day16_56.md)。
 
-想先学知识原理，可读 [Agent 原理讲义：Day 16–56](docs/concepts/agent_theory_day16_56.md)。讲义可以单独读，学到需要动手时再找同一天的 Demo。
+面试理论复习从 [Agent 面试理论讲义（通俗版）：Day 16–56](docs/concepts/agent_theory_day16_56.md) 开始。面向初中级 Agent 应用开发，每课包含面试简答、通俗理解、常见追问和原文阅读位置，可以独立于 Demo 学习。
 
 Day 1–15 的配套小 Demo 位于 `demos/`：
 
