@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "weather": {
+      "command": "/Users/bytedance/Desktop/code/agent/.tools/venvs/weather-mcp/bin/python",
+      "args": [
+        "/Users/bytedance/Desktop/code/agent/projects/weather-mcp/server.py"
+      ],
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    }
+  }
+}

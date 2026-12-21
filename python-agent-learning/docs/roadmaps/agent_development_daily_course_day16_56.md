@@ -2,7 +2,7 @@
 
 从 [Day 1–15 课程](agent_development_daily_course_and_code.md) 接着学。这里使用全程 Day 编号；例如 Day 16 是[每日学习目标](agent_development_daily_goals.md)里的第 3 周 Day 2。
 
-**先读知识原理：** [Agent 原理讲义 · Day 16–56](../concepts/agent_theory_day16_56.md) 从模型、反馈、上下文和评估出发讲为什么，可独立阅读。
+**先准备面试理论：** [Agent 面试理论讲义（通俗版）· Day 16–56](../concepts/agent_theory_day16_56.md) 用简答、通俗解释和追问讲清机制；可独立阅读，与本页实操按周配合。
 
 **再做实操：** 本页表格里的**课程主题**跳到当天的工程讲解，**Day 编号**打开 Demo 源码。命令从 `python-agent-learning/` 根目录运行，默认不需要模型 Key。环境配置见 [README](../../README.md#使用方式)，更多资料可从[主学习计划](agent_development_learning_plan.md)的每周「建议资料」选读。
 

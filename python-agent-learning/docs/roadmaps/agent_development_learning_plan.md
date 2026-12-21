@@ -4,6 +4,8 @@
 
 8 周内完成一个能跑、能调试、能评估、能讲清楚的 Agent 应用项目。
 
+面试理论目标：面向国内初中级 Agent 应用开发岗位，用通俗语言讲清工具调用、ReAct、上下文、记忆、RAG、评估与架构取舍，并能回答常见追问。配套的 [41 天面试理论讲义](../concepts/agent_theory_day16_56.md) 按「面试简答 → 通俗理解 → 常见追问」学习，可独立于 Demo 阅读。
+
 推荐项目方向：
 
 > 页面需求分析 Agent：输入一段页面需求，输出组件拆分、状态设计、接口假设、交互风险和测试点。
@@ -14,8 +16,9 @@
 
 1. 不追框架大全，只围绕一个项目推进。
 2. 每周必须有代码产出或评估产出。
-3. 优先学习能迁移的工程能力：Agent Loop、Tool Use、Context、Eval、Trace。
-4. 暂时不投入模型微调、Agentic RL、论文复现。
+3. 先理解理论，再做实操：能解释概念、运行机制、适用条件和局限，不能只会背代码流程。
+4. 优先学习能迁移的工程能力：Agent Loop、Tool Use、Context、Eval、Trace。
+5. 暂时不投入模型微调、Agentic RL、论文复现。
 
 学习过程中的每日理解、企业场景判断和项目复盘统一记录到 `learning_notes/`。
 
@@ -27,9 +30,11 @@
 
 - `agent_development_interview_enhanced_8_week_plan.md`
 
-前 15 天课程与代码详解见：
+配套理论与实操：
 
-- `agent_development_daily_course_and_code.md`
+- [Agent 面试理论讲义（通俗版）：Day 16–56](../concepts/agent_theory_day16_56.md)：41 道每日主题题，含简答、通俗解释、追问和具体原文阅读位置。
+- [Day 1–15 课程与代码详解](agent_development_daily_course_and_code.md)。
+- [Day 16–56 实操课程与 Demo](agent_development_daily_course_day16_56.md)。
 
 当前不需要新建文件夹，路线文档继续放在 `docs/roadmaps/`，每日笔记继续放在 `docs/notes/learning_notes/daily/`。
 
@@ -297,6 +302,8 @@
 
 ## 第 3 周：最小工具调用 Agent
 
+面试理论：[Day 16–21：工具与协议](../concepts/agent_theory_day16_56.md#tools)，重点回答模型为什么需要工具、Schema 的边界、Function Calling 流程与 MCP。
+
 学习重点：
 
 - Tool Schema。
@@ -324,6 +331,8 @@
 - 记录至少 3 个工具调用失败案例。
 
 ## 第 4 周：Agent Loop 与终止条件
+
+面试理论：[Day 22–28：决策与反馈](../concepts/agent_theory_day16_56.md#loop)，重点区分 ReAct、Plan-and-Solve、Reflection，并解释循环停止和失败恢复。
 
 学习重点：
 
@@ -355,6 +364,8 @@
 - README 里写清楚流程图和终止条件。
 
 ## 第 5 周：Context Engineering
+
+面试理论：[Day 29–35：上下文、记忆与知识](../concepts/agent_theory_day16_56.md#context)，重点回答上下文与 Prompt、短期与长期记忆、RAG 与微调的区别。
 
 学习重点：
 
@@ -390,6 +401,8 @@
 
 ## 第 6 周：Trace、日志与可调试性
 
+面试理论：[Day 36–42：运行系统与证据](../concepts/agent_theory_day16_56.md#evidence)，用于准备 Harness、Trace、State、Checkpoint、Streaming 和失败定位的项目追问。
+
 学习重点：
 
 - 每一步输入输出记录。
@@ -422,6 +435,8 @@
 
 ## 第 7 周：Eval 与回归测试
 
+面试理论：[Day 43–49：能力评估](../concepts/agent_theory_day16_56.md#eval)，重点回答怎样评价 Agent、评分器怎么选、RAG 怎么测、稳定性与回归怎么判断。
+
 学习重点：
 
 - eval case 设计。
@@ -452,6 +467,8 @@
 - 失败原因分类。
 
 ## 第 8 周：项目化整理
+
+面试理论：[Day 50–56：架构与自主性](../concepts/agent_theory_day16_56.md#autonomy)，重点回答何时用 Workflow、何时用 Agent，多 Agent、Skills、可靠性与人工介入的取舍。
 
 学习重点：
 
