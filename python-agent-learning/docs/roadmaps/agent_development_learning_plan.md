@@ -4,7 +4,7 @@
 
 8 周内完成一个能跑、能调试、能评估、能讲清楚的 Agent 应用项目。
 
-面试理论目标：面向国内初中级 Agent 应用开发岗位，用通俗语言讲清工具调用、ReAct、上下文、记忆、RAG、评估与架构取舍，并能回答常见追问。配套的 [41 天面试理论讲义](../concepts/agent_theory_day16_56.md) 按「面试简答 → 通俗理解 → 常见追问」学习，可独立于 Demo 阅读。
+理论学习目标：理解工具调用、ReAct、上下文、记忆、RAG、评估与运行架构的概念、机制和设计取舍。配套的 [Day 16–56 理论与实操课程](agent_development_daily_course_day16_56.md) 每天先讲理论，再结合独立 Demo 观察行为，并通过补充专题展开知识检索与应用工程。
 
 推荐项目方向：
 
@@ -18,7 +18,7 @@
 2. 每周必须有代码产出或评估产出。
 3. 先理解理论，再做实操：能解释概念、运行机制、适用条件和局限，不能只会背代码流程。
 4. 优先学习能迁移的工程能力：Agent Loop、Tool Use、Context、Eval、Trace。
-5. 暂时不投入模型微调、Agentic RL、论文复现。
+5. 理解模型训练、微调和偏好优化的机制与应用边界；完整训练实作、Agentic RL 和论文复现作为后续专项。
 
 学习过程中的每日理解、企业场景判断和项目复盘统一记录到 `learning_notes/`。
 
@@ -32,11 +32,17 @@
 
 配套理论与实操：
 
-- [Agent 面试理论讲义（通俗版）：Day 16–56](../concepts/agent_theory_day16_56.md)：41 道每日主题题，含简答、通俗解释、追问和具体原文阅读位置。
+- [Day 16–56 理论与实操课程导航](agent_development_daily_course_day16_56.md)：十篇独立理论模块、六篇周讲义，保留 41 天 Demo 与原有 13 个专题。
+- [Agent 原理主题复习：Day 16–56](../concepts/agent_theory_day16_56.md)：保留既有简答、通俗解释与追问，供读完理论后复习。
 - [Day 1–15 课程与代码详解](agent_development_daily_course_and_code.md)。
-- [Day 16–56 实操课程与 Demo](agent_development_daily_course_day16_56.md)。
 
-当前不需要新建文件夹，路线文档继续放在 `docs/roadmaps/`，每日笔记继续放在 `docs/notes/learning_notes/daily/`。
+Day 16–56 的独立讲义按模型基础、工具、Agent 状态、记忆、可靠执行、评测、多 Agent、服务运行、RAG 和综合任务展开连贯理论。原有 [13 个专题](agent_development_daily_course_day16_56.md#theory-supplements)保留并进入相应模块，新增内容解释机制、典型失败、解决方案、取舍与验证。先理解运行机制和因果关系，再运行当天 Demo；理论涉及的能力需要以实际实现和验证为准。
+
+已依据 Hello-Agents、Hugging Face、LangChain Academy，以及 DeepLearning.AI/Coursera 收费或会员制课程的公开官方大纲完成[课程对照评审](agent_course_alignment_review.md)。非 RAG 模块也按模型、工具、记忆、Agent、评测和协作专项课程扩充；[课程资料与访问边界](../courses/day16_56/references.md#paid-curricula)逐项映射来源。[T01–T06](agent_development_daily_course_day16_56.md#course-alignment-theory)的旧入口保留；[跨阶段实作验收](../courses/day16_56/09_integrated_practice.md#course-integration-labs)用于连接真实模型与完整任务，尚不能视为已完成实践。
+
+RAG 深入学习使用全局[《RAG 理论与业界落地》](../../../docs/backend/rag_theory_and_production_practice.md)：先读 01–13 的知识链路、解析分块、检索与生成，再读 17–22 的版本、权限、任务、性能、评测与归因，最后按业务选学实时数据、多跳/图与自适应检索。讲义包含 9 个行业案例与 54 项故障，当前原型的实现边界单独标明。
+
+路线导航继续放在 `docs/roadmaps/`，课程正文放在 `docs/courses/day16_56/`，通用 RAG 讲义放在全局 `docs/backend/rag/`，每日笔记继续放在 `docs/notes/learning_notes/daily/`。
 
 ## 学习链接索引
 
@@ -57,6 +63,44 @@
 - LangChain Academy：https://academy.langchain.com/
 - Hugging Face Agents Course：https://huggingface.co/learn/agents-course/unit0/introduction
 - Anthropic Building Effective Agents：https://www.anthropic.com/engineering/building-effective-agents
+
+### 公开教学课程对照（2026-12-23）
+
+以课程官方目录和可公开读取的讲义核对学习机制与实作闭环，不用面试整理代替理论课程，也不要求把所有框架和训练主题加入八周主线。
+
+- Hello-Agents 官方目录与第 3/4/8/9/12 章：https://github.com/datawhalechina/hello-agents
+- Hugging Face Agents Course（基础、框架、用例与最终任务）：https://huggingface.co/learn/agents-course/unit0/introduction
+- Hugging Face 消息与特殊 Token：https://huggingface.co/learn/agents-course/unit1/messages-and-special-tokens
+- LangChain Academy Introduction to LangGraph（State/Reducer、人工介入、并行、记忆与部署）：https://academy.langchain.com/courses/intro-to-langgraph
+- DeepLearning.AI AI Agents in LangGraph（手写 Agent、框架重建、持久化、Streaming、人工介入与综合助手）：https://corporate.deeplearning.ai/courses/ai-agents-in-langgraph/information
+- DeepLearning.AI Building and Evaluating Advanced RAG（Sentence-window、Auto-merging、RAG Triad 与实验）：https://corporate.deeplearning.ai/courses/building-evaluating-advanced-rag/information
+
+### 收费或会员制课程的公开大纲（2026-12-23）
+
+以下补充模型、工具、记忆、评测和协作的专项课程，和上面的 Agent/RAG 课程共同核对理论范围。实际读取公开课程说明与目录，未读取受限视频或作业；访问权限和课程映射集中见[课程资料](../courses/day16_56/references.md#paid-curricula)。
+
+- DeepLearning.AI / AWS Generative AI with Large Language Models（训练、SFT/PEFT、偏好优化与部署）：https://www.coursera.org/learn/generative-ai-with-llms
+- Function Calling and Data Extraction with LLMs（多调用、OpenAPI 与抽取）：https://corporate.deeplearning.ai/courses/function-calling-and-data-extraction-with-llms/information
+- LLMs as Operating Systems: Agent Memory（核心/归档记忆、编辑与共享）：https://corporate.deeplearning.ai/courses/llms-as-operating-systems-agent-memory/information
+- Evaluating AI Agents（Router、技能、轨迹、裁判与监控）：https://corporate.deeplearning.ai/courses/evaluating-ai-agents/information
+- Multi AI Agent Systems with crewAI（角色、工具、记忆和协作结构）：https://corporate.deeplearning.ai/courses/multi-ai-agent-systems-with-crewai/information
+
+### 理论扩展资料（2026-12-23）
+
+下面补充 Day 16–56 理论使用的官方文档和论文；面试整理仅保留为历史选读，教学完整性以上面的公开课程及实际运行证据核对。按当天机制和文末「理论阅读」选读，重点理解输入输出、运行过程、适用条件与代价。
+
+- 小林面试笔记（Agent、RAG、工具与工程专题）：https://www.xiaolinnote.com/ai/
+- 2026 年 Agent 面试题整理（失效与取舍）：https://www.cnblogs.com/budaiwen/p/24049188
+- OpenAI Function Calling：https://platform.openai.com/docs/guides/function-calling
+- Anthropic Context Engineering：https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+- Anthropic Agent Eval：https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- LangGraph Persistence：https://docs.langchain.com/oss/python/langgraph/persistence
+- LangGraph Durable execution：https://docs.langchain.com/oss/python/langgraph/durable-execution
+- LangChain Retrieval：https://docs.langchain.com/oss/python/langchain/retrieval
+- MCP Architecture：https://modelcontextprotocol.io/docs/learn/architecture
+- Agent Skills：https://agentskills.io/what-are-skills
+- ReAct 原论文：https://arxiv.org/abs/2210.03629
+- RAG 原论文：https://arxiv.org/abs/2005.11401
 
 ## AgentGuide 7 天实践版
 
@@ -302,7 +346,7 @@
 
 ## 第 3 周：最小工具调用 Agent
 
-面试理论：[Day 16–21：工具与协议](../concepts/agent_theory_day16_56.md#tools)，重点回答模型为什么需要工具、Schema 的边界、Function Calling 流程与 MCP。
+理论阅读：[Day 16–21：工具与协议](../courses/day16_56/week03_day16_21.md#day-16)，理解工具契约、发现与选择、分层校验、结果回传及 MCP 的位置。
 
 学习重点：
 
@@ -332,7 +376,7 @@
 
 ## 第 4 周：Agent Loop 与终止条件
 
-面试理论：[Day 22–28：决策与反馈](../concepts/agent_theory_day16_56.md#loop)，重点区分 ReAct、Plan-and-Solve、Reflection，并解释循环停止和失败恢复。
+理论阅读：[Day 22–28：决策与反馈](../courses/day16_56/week04_day22_28.md#day-22)，理解状态转移、执行预算、终止判断、重试、幂等与恢复，以及不同执行方式的取舍。
 
 学习重点：
 
@@ -365,7 +409,7 @@
 
 ## 第 5 周：Context Engineering
 
-面试理论：[Day 29–35：上下文、记忆与知识](../concepts/agent_theory_day16_56.md#context)，重点回答上下文与 Prompt、短期与长期记忆、RAG 与微调的区别。
+理论阅读：[Day 29–35：上下文、记忆与知识](../courses/day16_56/week05_day29_35.md#day-29)，理解信息选择、模板、结构化输出、示范学习、记忆压缩与对照实验，并结合 RAG 专题学习外部知识供给。
 
 学习重点：
 
@@ -401,7 +445,7 @@
 
 ## 第 6 周：Trace、日志与可调试性
 
-面试理论：[Day 36–42：运行系统与证据](../concepts/agent_theory_day16_56.md#evidence)，用于准备 Harness、Trace、State、Checkpoint、Streaming 和失败定位的项目追问。
+理论阅读：[Day 36–42：运行系统与证据](../courses/day16_56/week06_day36_42.md#day-36)，理解日志与 Trace、事件持久化、标识、延迟、指标口径及重放与归因。
 
 学习重点：
 
@@ -435,7 +479,7 @@
 
 ## 第 7 周：Eval 与回归测试
 
-面试理论：[Day 43–49：能力评估](../concepts/agent_theory_day16_56.md#eval)，重点回答怎样评价 Agent、评分器怎么选、RAG 怎么测、稳定性与回归怎么判断。
+理论阅读：[Day 43–49：能力评估](../courses/day16_56/week07_day43_49.md#day-43)，理解任务与评分器、数据覆盖、边界行为、重复试验、分组结果及回归保护。
 
 学习重点：
 
@@ -468,7 +512,7 @@
 
 ## 第 8 周：项目化整理
 
-面试理论：[Day 50–56：架构与自主性](../concepts/agent_theory_day16_56.md#autonomy)，重点回答何时用 Workflow、何时用 Agent，多 Agent、Skills、可靠性与人工介入的取舍。
+理论阅读：[Day 50–56：应用架构](../courses/day16_56/week08_day50_56.md#day-50)，理解分层与依赖、可复现配置、证据报告、Skills、状态图和可靠运行，并结合专题学习并发、成本与协作。
 
 学习重点：
 

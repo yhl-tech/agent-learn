@@ -76,7 +76,11 @@ class WeatherAgent:
         return answer
 
     async def _run_turn(self, messages: list[dict[str, Any]]) -> str:
+        # for 需要逐个取值：range(n) 提供 0 到 n-1 的整数，不能直接写 in 5。
+        # 默认 max_tool_rounds=4，range(4+1) 依次取 0、1、2、3、4，最多循环 5 次。
+        # +1 留出最后一次直接回答的机会；使用配置变量，让循环次数随上限调整。
         for round_number in range(self.max_tool_rounds + 1):
+            # 默认编号 0～3 允许调用工具，编号 4 只允许输出最终回答。
             allow_tools = round_number < self.max_tool_rounds
             reply = await self.model.complete(messages, self.tool_schemas, allow_tools=allow_tools)
             calls = reply.get("tool_calls") or []

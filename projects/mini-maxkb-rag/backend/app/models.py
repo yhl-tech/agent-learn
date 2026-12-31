@@ -122,6 +122,9 @@ class KnowledgeFolderModel(Base):
 
     __tablename__ = "knowledge_folder"
 
+    # Mapped[str] 声明 Python 类型（str 即非空），mapped_column 描述数据库列：
+    # VARCHAR(64) 主键。default 传的是函数 new_id 本身（不加括号），
+    # 由 ORM 在每次 INSERT 时调用生成新的 uuid4 字符串；写成 new_id() 则所有行会共用同一个 id。
     id: Mapped[str] = mapped_column(String(64), primary_key=True, default=new_id)
     name: Mapped[str] = mapped_column(String(150), index=True)
     description: Mapped[str] = mapped_column(Text, default="")

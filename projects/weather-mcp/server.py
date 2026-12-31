@@ -133,8 +133,11 @@ async def get_weather(
             },
         )
         locations = geocoding.get("results", [])
+        # isinstance(值, 类型) 判断是否属于指定类型：这里检查 locations 是否为 list。
+        # not 将判断结果取反，所以不是列表时才进入这个 if；空列表 [] 也能通过类型检查。
         if not isinstance(locations, list):
             raise ToolError("城市定位服务返回格式异常。")
+        # 类型检查通过后，再判断列表是否为空：[] 会进入这里，表示没有找到城市。
         if not locations:
             raise ToolError(
                 f"未找到城市 {search_name!r}（国家代码 {country_code}）。"
@@ -219,4 +222,5 @@ async def get_weather(
 
 if __name__ == "__main__":
     # stdio 使用 stdout 传输协议消息；日志使用 stderr。
+    #启动服务，通过标准输入输出接收请求、返回结果。
     server.run(transport="stdio")

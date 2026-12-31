@@ -296,6 +296,10 @@ TOOL_HANDLERS: Dict[str, Callable[[str], RequirementToolResult]] = {
 }
 
 
+# Dict[str, Any] 是类型标注：参数预期为字典，键是字符串，值可以是任意类型。
+# 例如 {"name": "infer_state", "args": {}}：name 的值是字符串，args 的值是字典。
+# 类型标注本身不会自动做运行时校验；外层是字典，也不代表工具名和参数内容合法。
+# 函数内还会检查工具名，并通过 RequirementToolInput.model_validate() 校验 args。
 def run_tool_call(tool_call: Dict[str, Any]) -> ToolDispatchResult:
     # tool_call 可以理解成“模型或程序提出的工具调用请求”。
     # 真正执行工具的是这里的 Python 调度层。
